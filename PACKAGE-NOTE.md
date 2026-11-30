@@ -24,6 +24,6 @@ per batch).
 PDFs, not from order placement.
 
 **Proof this service works:** this repo's sample — 5 invoices, 20
-lines, PKR 184,457.60 reconciled to the cent, 24 automated checks
+lines, PKR 184,457.60 reconciled to the cent, 25 automated checks
 passing. The sample workbook is the demo the buyer sees before
 ordering.
