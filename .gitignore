@@ -3,3 +3,8 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+
+# Local databases — rebuilt by the scripts, never committed
+*.db
+*.sqlite
+*.sqlite3
