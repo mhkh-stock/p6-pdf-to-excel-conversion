@@ -9,6 +9,7 @@ Summary (per-invoice line sums as live SUMIF formulas + grand totals),
 Read-me (what the file is, SAMPLE label, how to re-run).
 """
 import sqlite3
+import sys
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -21,6 +22,11 @@ OUT = BASE / "outputs" / "invoices_SAMPLE.xlsx"
 
 
 def main():
+    if not DB.exists():
+        print("data/processed/extracted.db not found — run "
+              "`python3 src/extract.py` first (it writes the "
+              "database), then re-run this.")
+        sys.exit(1)
     con = sqlite3.connect(DB)
     invoices = con.execute(
         "SELECT invoice_no, date, buyer, subtotal, tax, total "
